@@ -42,11 +42,21 @@ VERIFICA_DERROTA=source/features/UpdateObjects/condicao_fim_do_jogo.cpp
 VENCEU_PERDEU=source/GameFeatures/Jogar/venceu_perdeu.cpp
 COLETA=source/GameFeatures/Jogar/coleta_recursos.cpp
 BLIT_TELA=source/GameFeatures/blit_tela.cpp
-CFLAGS= -lSDL -Wall -W -pedantic -ansi -lm -I. -lSDL_image -lSDL_net -lSDL_ttf -lSDL_mixer
+# --- SDL2 build configuration (portable: Linux + macOS) ---
+# Requires SDL2 development packages: SDL2, SDL2_image, SDL2_ttf, SDL2_mixer, SDL2_net.
+#   Debian/Ubuntu: sudo apt install libsdl2-dev libsdl2-image-dev libsdl2-ttf-dev libsdl2-mixer-dev libsdl2-net-dev
+#   macOS (brew):  brew install sdl2 sdl2_image sdl2_ttf sdl2_mixer sdl2_net
+SDL2_CFLAGS := $(shell sdl2-config --cflags 2>/dev/null || pkg-config --cflags sdl2 2>/dev/null)
+SDL2_LIBS := $(shell sdl2-config --libs 2>/dev/null || pkg-config --libs sdl2 2>/dev/null)
+
+# -include forces the SDL 1.2 -> SDL2 compatibility shim into every translation
+# unit, so legacy calls (SDL_Flip, SDL_DisplayFormatAlpha, ...) resolve everywhere.
+CFLAGS = $(SDL2_CFLAGS) -Wall -W -I. -Iinclude -include include/sdl_compat.h
+LDLIBS = $(SDL2_LIBS) -lSDL2_image -lSDL2_net -lSDL2_ttf -lSDL2_mixer -lm
 
 all: PostWar
-PostWar: $(OBJ) 
-	g++ -o PostWar $(OBJ) $(CFLAGS)
+PostWar: $(OBJ)
+	g++ -o PostWar $(OBJ) $(CFLAGS) $(LDLIBS)
 collision.o: $(COLL)  
 	g++ -c $(COLL)  $(CFLAGS)
 input.o: $(INP)

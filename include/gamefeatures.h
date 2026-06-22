@@ -1,8 +1,8 @@
 #ifndef _GAMEFEATURES_H_
 #define _GAMEFEATURES_H_
 
-#include <SDL/SDL.h>
-#include<SDL/SDL_net.h>
+#include <SDL.h>
+#include<SDL_net.h>
 #include <map>
 #include <vector>
 #include <time.h>
@@ -181,6 +181,9 @@ extern void amigo_movimenta(char code_recv[],SDL_Surface * screen, int totalElap
 extern void codifica_ataque(char codigo_s[]);
 extern void eventos(void*);
 extern int eventos2(void *);
+// Sinaliza ao thread de eventos (eventos2) quando deve encerrar. Substitui o
+// SDL_KillThread() removido na SDL2 por um encerramento cooperativo.
+extern volatile int g_thread_run;
 
 #endif
 

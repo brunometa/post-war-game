@@ -1,7 +1,7 @@
 #include <iostream>
 #include <time.h>
-#include <SDL/SDL.h>
-#include <SDL/SDL_image.h>
+#include <SDL.h>
+#include <SDL_image.h>
 #include <stdlib.h>
 #include <cstdio>
 #include <string.h>
@@ -13,6 +13,38 @@
 
 
 
+
+// Aguarda a jogada do oponente SEM usar uma thread secundaria.
+//
+// Pollar eventos da SDL fora da thread principal e proibido no macOS (e na SDL3
+// via sdl2-compat): o Cocoa lanca "nextEventMatchingMask should only be called
+// from the Main Thread!". Em vez disso esperamos de forma nao-bloqueante no
+// socket com um SDLNet_SocketSet, continuando a processar a entrada (e a
+// permitir abrir o menu) na propria thread principal.
+static void espera_jogada(TCPsocket maquina, char *text, SDL_Surface *screen){
+    SDLNet_SocketSet set = SDLNet_AllocSocketSet(1);
+    SDLNet_TCP_AddSocket(set, maquina);
+
+    while(1){
+        int start_espera = SDL_GetTicks();
+
+        Vetor_mouse *vetor = get_Input();
+        if(vetor->click == 1 && compara_selecao(568,647,vetor->x,78,111,vetor->y)){
+            clica_menu_menor(screen);
+        }
+        delete vetor;
+
+        if(SDLNet_CheckSockets(set, 0) > 0 && SDLNet_SocketReady(maquina)){
+            SDLNet_TCP_Recv(maquina, text, 100);
+            break;
+        }
+
+        frame_delay(start_espera);
+    }
+
+    SDLNet_TCP_DelSocket(set, maquina);
+    SDLNet_FreeSocketSet(set);
+}
 
 void fase1(SDL_Surface *screen,string qual_maquina,Pais *pais_serv, Pais *pais_client){
 
@@ -202,9 +234,7 @@ void fase1(SDL_Surface *screen,string qual_maquina,Pais *pais_serv, Pais *pais_c
                     }
                     SDL_Flip(screen);
                     char code_recv[100];
-                    SDL_Thread *thread_mouse = SDL_CreateThread(eventos2,NULL);
-                    receber_msg(Sclient,code_recv);
-                    SDL_KillThread(thread_mouse);
+                    espera_jogada(Sclient, code_recv, screen);
 
                     //cout<<"Recebi a msg: "<<code_recv<<endl;
                     amigo_movimenta(code_recv,screen, totalElapsedTime,delay,lastdt);
@@ -265,10 +295,7 @@ void fase1(SDL_Surface *screen,string qual_maquina,Pais *pais_serv, Pais *pais_c
 
 
                 char code_recv[100];
-                screen1 = screen;
-                SDL_Thread *thread_mouse = SDL_CreateThread(eventos2,NULL);
-                receber_msg(Cserver,code_recv);
-                SDL_KillThread(thread_mouse);
+                espera_jogada(Cserver, code_recv, screen);
                 //cout<<"Recebi a msg: "<<code_recv<<endl;
                 amigo_movimenta(code_recv,screen, totalElapsedTime,delay,lastdt);
                 //cout<<"opa!! cheguei aqui"<<endl;

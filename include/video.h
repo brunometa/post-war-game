@@ -4,7 +4,7 @@
 #ifndef VIDEO_H
 #define VIDEO_H
 
-#include <SDL/SDL.h>
+#include <SDL.h>
 
 extern void init_sdl();
 extern void setup_window();

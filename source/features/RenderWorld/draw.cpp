@@ -3,7 +3,7 @@
 // e-mail: edsonalves@unb.br
 #include <iostream>
 #include <cmath>
-#include <SDL/SDL.h>
+#include <SDL.h>
 
 #include "draw.h"
 

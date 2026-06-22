@@ -2,7 +2,7 @@
 // Data: 26/12/2012
 // e-mail: edsonalves@unb.br
 #include <iostream>
-#include <SDL/SDL.h>
+#include <SDL.h>
 #include "../../../include/draw.h"
 #include "../../../include/video.h"
 #include "../../../include/loop.h"

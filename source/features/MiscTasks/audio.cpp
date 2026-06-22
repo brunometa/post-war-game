@@ -1,7 +1,7 @@
 #include <iostream>
 #include <string>
-#include <SDL/SDL.h>
-#include <SDL/SDL_mixer.h>
+#include <SDL.h>
+#include <SDL_mixer.h>
 #include "../../../include/sound.h"
 
  Mix_Music *musica_selecao_de_estagio;
@@ -117,14 +117,14 @@ void descarregar(){
 }
 
 //- play/pause fundo musical -//
-void play_music(struct _Mix_Music *nome_da_musica){
+void play_music(Mix_Music *nome_da_musica){
 
 	if( Mix_PlayMusic(nome_da_musica, -1) == -1 ) //- play música
 		printf("ERRO TOCAR MUSICA> Mix_PlayMusic\n");
 }
 
 //- toca um efeito sonoro -//
-void play_effect(struct Mix_Chunk *nome_do_efeito){
+void play_effect(Mix_Chunk *nome_do_efeito){
 	if(Mix_PlayChannel(-1, nome_do_efeito, 0) == -1)
 		printf("ERRO TOCAR EFEITO SONORO> Efeito\n");
 }

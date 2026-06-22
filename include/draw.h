@@ -4,7 +4,7 @@
 #ifndef DRAW_H
 #define DRAW_H
 #include<string>
-#include <SDL/SDL.h>
+#include <SDL.h>
 
 using namespace std;
 

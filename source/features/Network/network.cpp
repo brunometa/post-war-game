@@ -1,6 +1,6 @@
 #include<iostream>
 #include<stdio.h>
-#include <SDL/SDL_net.h>
+#include <SDL_net.h>
 #include "../../../include/gamefeatures.h"
 
 using namespace std;

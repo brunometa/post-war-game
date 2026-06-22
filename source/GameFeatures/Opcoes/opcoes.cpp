@@ -1,9 +1,9 @@
 #include <iostream>
 #include <string>
-#include <SDL/SDL.h>
-#include <SDL/SDL_image.h>
-#include <SDL/SDL_thread.h>
-#include <SDL/SDL_mixer.h>
+#include <SDL.h>
+#include <SDL_image.h>
+#include <SDL_thread.h>
+#include <SDL_mixer.h>
 #include "../../../include/draw.h"
 #include "../../../include/video.h"
 #include "../../../include/loop.h"
@@ -23,8 +23,6 @@ void opcoes(SDL_Surface *screen){
 
     BlitImage(screen, telafundo, 0, 0);
     Vetor_mouse *vetor = new Vetor_mouse;
-	int Mix_Volume(int channel, int volume2);
-	//int Mix_VolumeMusic(int volume2);
     start=0;
     float volume_menos = 5;
     float volume_mais = 5;

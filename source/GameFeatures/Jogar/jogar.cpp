@@ -1,9 +1,9 @@
 #include <iostream>
-#include <SDL/SDL.h>
-#include <SDL/SDL_image.h>
-#include <SDL/SDL_ttf.h>
-#include <SDL/SDL_thread.h>
-#include <SDL/SDL_mixer.h>
+#include <SDL.h>
+#include <SDL_image.h>
+#include <SDL_ttf.h>
+#include <SDL_thread.h>
+#include <SDL_mixer.h>
 #include "../../../include/draw.h"
 #include "../../../include/video.h"
 #include "../../../include/loop.h"
@@ -67,11 +67,12 @@ int eventos1(void *){
     return 0;
 }
 SDL_Surface *screen1;
+volatile int g_thread_run = 0;
 int eventos2(void *){
 
     Vetor_mouse *vetor = new Vetor_mouse();
 
-    while(1){
+    while(g_thread_run){
         int starte = SDL_GetTicks();
 
         vetor = get_Input();

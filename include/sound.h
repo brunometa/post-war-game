@@ -2,8 +2,8 @@
 #define _SOUND_H
 
 #include <stdio.h>
-#include <SDL/SDL.h>
-#include <SDL/SDL_mixer.h>
+#include <SDL.h>
+#include <SDL_mixer.h>
 
 extern void criaMusicas();
 extern void init();
@@ -11,8 +11,8 @@ extern void carregar();
 extern Mix_Chunk *carregarSom(const char *nome);
 extern Mix_Music *carregarMus(const char *nome);
 extern void descarregar();
-extern void play_music(struct _Mix_Music *nome_da_musica);
-extern void play_effect(struct Mix_Chunk *nome_do_efeito);
+extern void play_music(Mix_Music *nome_da_musica);
+extern void play_effect(Mix_Chunk *nome_do_efeito);
 
 extern Mix_Music *musica_tela_de_abertura;
 extern Mix_Music *musica_tela_de_opcoes;

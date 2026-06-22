@@ -1,9 +1,9 @@
 #ifndef _LOOP_H
 #define _LOOP_H
 
-#include <SDL/SDL.h>
-#include <SDL/SDL_image.h>
-#include <SDL/SDL_net.h>
+#include <SDL.h>
+#include <SDL_image.h>
+#include <SDL_net.h>
 #include <string>
 
 typedef struct _vetormouse{

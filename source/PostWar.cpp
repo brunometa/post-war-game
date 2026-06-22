@@ -2,8 +2,8 @@
 #include "../include/draw.h"
 #include "../include/video.h"
 #include "../include/gamefeatures.h"
-#include <SDL/SDL.h>
-#include <SDL/SDL_image.h>
+#include <SDL.h>
+#include <SDL_image.h>
 
 using namespace std;
 

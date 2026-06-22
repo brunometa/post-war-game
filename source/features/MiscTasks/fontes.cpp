@@ -1,7 +1,7 @@
-#include <SDL/SDL_ttf.h>
+#include <SDL_ttf.h>
 #include <iostream>
 #include <string>
-#include <SDL/SDL.h>
+#include <SDL.h>
 #include "../../../include/draw.h"
 #include "../../../include/gamefeatures.h"
 
